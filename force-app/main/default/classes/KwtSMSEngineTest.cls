@@ -94,6 +94,70 @@ private class KwtSMSEngineTest {
         }
     }
 
+    // Counts callouts; answers every request with the same body.
+    private class CountingMock implements HttpCalloutMock {
+        public Integer calls = 0;
+        private String body;
+        CountingMock(String body) {
+            this.body = body;
+        }
+        public HttpResponse respond(HttpRequest req) {
+            calls++;
+            HttpResponse res = new HttpResponse();
+            res.setBody(body);
+            res.setStatusCode(200);
+            res.setHeader('Content-Type', 'application/json');
+            return res;
+        }
+    }
+
+    @IsTest
+    static void testSend_zeroSavedBalance_topUpFound_sends() {
+        System.runAs(new User(Id = UserInfo.getUserId())) {
+        updateConfig(new Map<String, Object>{ 'Cached_Balance__c' => 0 });
+        // One body serves both the balance call and the send call.
+        CountingMock mock = new CountingMock('{"result":"OK","available":150,"purchased":1000,'
+            + '"msg-id":"abc123def456","numbers":1,"points-charged":1,"balance-after":149}');
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        Test.startTest();
+        KwtSMSEngine.SendResult result = KwtSMSEngine.send(
+            new List<String>{ '99912345678' }, 'Hello', null);
+        Test.stopTest();
+
+        System.assertEquals('Sent', result.status, 'A top-up found by the balance check lets the send go');
+        System.assertEquals(2, mock.calls, 'One balance call, one send call');
+        System.assertEquals(149, KwtSMS_Config__c.getOrgDefaults().Cached_Balance__c, 'balance-after saved');
+        System.assertNotEquals(null, KwtSMSSettingsService.getZeroBalanceCheckedAt(), 'Check time saved');
+        }
+    }
+
+    @IsTest
+    static void testSend_zeroBalance_checkedOnceIn15Minutes() {
+        System.runAs(new User(Id = UserInfo.getUserId())) {
+        updateConfig(new Map<String, Object>{ 'Cached_Balance__c' => 0 });
+        CountingMock mock = new CountingMock('{"result":"OK","available":0,"purchased":1000}');
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        Test.startTest();
+        KwtSMSEngine.SendResult first = KwtSMSEngine.send(new List<String>{ '99912345678' }, 'Hello', null);
+        KwtSMSEngine.SendResult second = KwtSMSEngine.send(new List<String>{ '99912345678' }, 'Hello', null);
+        Test.stopTest();
+
+        System.assertEquals('Failed', first.status, 'Still zero after the check');
+        System.assertEquals('Failed', second.status, 'Still zero');
+        System.assertEquals(1, mock.calls, 'Second send inside 15 minutes makes no balance call');
+        }
+    }
+
+    @IsTest
+    static void testZeroBalanceCheckDue() {
+        Datetime now = Datetime.now();
+        System.assert(KwtSMSEngine.zeroBalanceCheckDue(null, now), 'Never checked: due');
+        System.assert(!KwtSMSEngine.zeroBalanceCheckDue(now.addMinutes(-14), now), '14 minutes ago: wait');
+        System.assert(KwtSMSEngine.zeroBalanceCheckDue(now.addMinutes(-15), now), '15 minutes ago: due');
+    }
+
     // -----------------------------------------------------------------------
     // Phone validation tests
     // -----------------------------------------------------------------------

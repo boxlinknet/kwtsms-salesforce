@@ -117,6 +117,18 @@ public with sharing class KwtSMSSettingsService {
         writeCache('coverage', JSON.serialize(codes));
     }
 
+    /**
+     * Time of the last balance check made because the saved balance was zero, or null.
+     */
+    public static Datetime getZeroBalanceCheckedAt() {
+        String raw = readCache('zero_balance_checked_at');
+        return String.isBlank(raw) ? null : Datetime.valueOfGmt(raw);
+    }
+
+    public static void setZeroBalanceCheckedAt(Datetime checkedAt) {
+        writeCache('zero_balance_checked_at', checkedAt.formatGmt('yyyy-MM-dd HH:mm:ss'));
+    }
+
     private static String readCache(String key) {
         if (!Schema.sObjectType.KwtSMS_Cache__c.isAccessible()
                 || !Schema.sObjectType.KwtSMS_Cache__c.fields.Value__c.isAccessible()) {

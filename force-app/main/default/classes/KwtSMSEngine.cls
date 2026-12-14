@@ -35,13 +35,25 @@ public with sharing class KwtSMSEngine {
             return result;
         }
 
-        // Guard 3: Balance > 0?
+        // Guard 3: Balance > 0? A zero saved balance is checked with the API first (at most
+        // once every 15 minutes), so a top-up works before the daily sync.
+        Decimal checkedBalance = null;
+        Boolean zeroBalanceChecked = false;
         if (config.Cached_Balance__c == null || config.Cached_Balance__c <= 0) {
-            result.status = 'Failed';
-            result.errorMessage = 'Insufficient balance';
-            KwtSMSLogger.logError('GUARD', 'Zero balance, SMS not sent');
-            KwtSMSLogger.flush();
-            return result;
+            if (zeroBalanceCheckDue(KwtSMSSettingsService.getZeroBalanceCheckedAt(), Datetime.now())) {
+                zeroBalanceChecked = true;
+                checkedBalance = fetchBalance();
+            }
+            if (checkedBalance == null || checkedBalance <= 0) {
+                // DML only after the callout above (no DML between callouts)
+                saveZeroBalanceCheck(zeroBalanceChecked, checkedBalance);
+                result.status = 'Failed';
+                result.errorMessage = 'Insufficient balance';
+                KwtSMSLogger.logError('GUARD', 'Zero balance, SMS not sent');
+                KwtSMSLogger.flush();
+                return result;
+            }
+            config.Cached_Balance__c = checkedBalance;
         }
 
         // Step 4: Normalize phones
@@ -148,8 +160,48 @@ public with sharing class KwtSMSEngine {
             KwtSMSLogger.logInfo('SMS_SEND', 'Bulk send queued: ' + validPhones.size() + ' numbers');
         }
 
+        // A balance checked above is saved now, after the send callout, unless the send
+        // already saved its balance-after.
+        saveZeroBalanceCheck(zeroBalanceChecked, result.balanceAfter == null ? checkedBalance : null);
+
         // Step 13: Flush logs and return
         KwtSMSLogger.flush();
         return result;
+    }
+
+    /**
+     * True when no zero-balance check ran in the last 15 minutes.
+     */
+    @TestVisible
+    private static Boolean zeroBalanceCheckDue(Datetime lastCheck, Datetime now) {
+        return lastCheck == null || lastCheck.addMinutes(15) <= now;
+    }
+
+    /**
+     * Balance from the API, or null when the call fails. Makes a callout, no DML.
+     */
+    private static Decimal fetchBalance() {
+        try {
+            Map<String, String> creds = KwtSMSSettingsService.getCredentials();
+            KwtSMSClient.BalanceResponse balance = KwtSMSClient.getBalance(
+                creds.get('username'), creds.get('password'));
+            return balance.result == 'OK' ? balance.available : null;
+        } catch (Exception e) {
+            KwtSMSLogger.logError('GUARD', 'Balance check failed: ' + e.getMessage());
+            return null;
+        }
+    }
+
+    /**
+     * Save the time of a zero-balance check and, when given, the balance it returned.
+     */
+    private static void saveZeroBalanceCheck(Boolean checked, Decimal checkedBalance) {
+        if (!checked) {
+            return;
+        }
+        KwtSMSSettingsService.setZeroBalanceCheckedAt(Datetime.now());
+        if (checkedBalance != null) {
+            KwtSMSSettingsService.updateBalance(checkedBalance);
+        }
     }
 }
