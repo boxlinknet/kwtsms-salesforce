@@ -5,7 +5,7 @@
       "default": true,
       "package": "KwtSMS SMS Gateway",
       "versionName": "ver 0.5",
-      "versionNumber": "0.5.0.NEXT"
+      "versionNumber": "0.6.0.NEXT"
     }
   ],
   "namespace": "kwtsms",

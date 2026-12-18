@@ -2,8 +2,10 @@
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-20
+
 ### Changed
-- Dark mode: the app screens use Salesforce SLDS 2 colour hooks, so they follow Lightning dark mode. Orgs without it look the same as before. (2026-12-06 10:18 +03, #2225)
+- Dark mode: the app screens use Salesforce SLDS 2 colour hooks, so they follow Lightning dark mode. Orgs without it look the same as before.
 
 ### Fixed
 - Decimal credit values (for example 1.5 credits per SMS) are now kept in the SMS log and cached balance instead of being rounded to whole numbers. Upgrade step: deploy the updated package; the three number fields (Points Charged, Balance After, Cached Balance) now show 2 decimal places.
