@@ -69,7 +69,7 @@ public with sharing class KwtSMSSettingsService {
         Metadata.DeployContainer container = new Metadata.DeployContainer();
         container.addMetadata(customMetadata);
 
-        // 2026-11-26 15:45 +03: Metadata.Operations.enqueueDeployment throws "Metadata cannot be deployed from within a test"; return a placeholder Id under test. Job 132.
+        // Metadata.Operations.enqueueDeployment throws "Metadata cannot be deployed from within a test"; return a placeholder Id under test.
         if (Test.isRunningTest()) {
             return Id.valueOf('000000000000000AAA');
         }
@@ -89,7 +89,7 @@ public with sharing class KwtSMSSettingsService {
      * Parse cached sender IDs from JSON array string.
      */
     public static List<String> getSenderIds() {
-        // 2026-11-26 14:38 +03: read from KwtSMS_Cache__c (custom settings cannot hold LongTextArea). Job 132.
+        // read from KwtSMS_Cache__c (custom settings cannot hold LongTextArea).
         String raw = readCache('sender_ids');
         if (String.isBlank(raw)) {
             return new List<String>{ 'KWT-SMS' };
@@ -108,7 +108,7 @@ public with sharing class KwtSMSSettingsService {
         return (List<String>) JSON.deserialize(raw, List<String>.class);
     }
 
-    // 2026-11-26 14:38 +03: setters for the two caches, upsert by Name with CRUD/FLS checks. Job 132.
+    // setters for the two caches, upsert by Name with CRUD/FLS checks.
     public static void setSenderIds(List<String> ids) {
         writeCache('sender_ids', JSON.serialize(ids));
     }

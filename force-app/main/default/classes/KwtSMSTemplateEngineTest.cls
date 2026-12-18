@@ -3,7 +3,7 @@ private class KwtSMSTemplateEngineTest {
 
     @TestSetup
     static void setup() {
-        // 2026-11-26 15:12 +03: give the test user FLS via the KwtSMS_Admin permission set. Job 132.
+        // give the test user FLS via the KwtSMS_Admin permission set.
         KwtSMSTestUtils.grantAdminAccess();
         // Create templates
         List<SMS_Template__c> templates = new List<SMS_Template__c>();
@@ -26,7 +26,7 @@ private class KwtSMSTemplateEngineTest {
         // Create Account and Contact
         Account acc = new Account(Name = 'Test Company');
         insert acc;
-        // 2026-11-05 10:08 +03: pass-through placeholder 965XXXXXXXX replaces a real person's number, int-testnumber
+        // pass-through placeholder 965XXXXXXXX replaces a real person's number
         Contact con = new Contact(FirstName = 'Ahmed', LastName = 'Ali', AccountId = acc.Id, Phone = '965XXXXXXXX');
         insert con;
 
@@ -52,7 +52,7 @@ private class KwtSMSTemplateEngineTest {
 
     @IsTest
     static void testResolve_orderPlaceholders() {
-        // 2026-11-26 15:30 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Order ord = [SELECT Id FROM Order LIMIT 1];
 
@@ -67,7 +67,7 @@ private class KwtSMSTemplateEngineTest {
 
     @IsTest
     static void testResolve_casePlaceholders() {
-        // 2026-11-26 15:30 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Case cs = [SELECT Id FROM Case LIMIT 1];
 
@@ -83,7 +83,7 @@ private class KwtSMSTemplateEngineTest {
 
     @IsTest
     static void testResolve_nullFieldReplacedEmpty() {
-        // 2026-11-26 15:30 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         // Create an order without a BillToContact so customer_name is empty
         Account acc = [SELECT Id FROM Account LIMIT 1];
@@ -107,7 +107,7 @@ private class KwtSMSTemplateEngineTest {
 
     @IsTest
     static void testResolve_languageFallbackArToEn() {
-        // 2026-11-26 15:30 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Order ord = [SELECT Id FROM Order LIMIT 1];
 
@@ -122,7 +122,7 @@ private class KwtSMSTemplateEngineTest {
 
     @IsTest
     static void testResolve_missingTemplateReturnsNull() {
-        // 2026-11-26 15:30 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Order ord = [SELECT Id FROM Order LIMIT 1];
 
@@ -136,7 +136,7 @@ private class KwtSMSTemplateEngineTest {
 
     @IsTest
     static void testResolve_nullRecordIdReturnsEmpty() {
-        // 2026-11-26 15:30 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Test.startTest();
         String result = KwtSMSTemplateEngine.resolve('Order_Created', null, 'en');
@@ -150,7 +150,7 @@ private class KwtSMSTemplateEngineTest {
 
     @IsTest
     static void testResolve_messageCleanedAfter() {
-        // 2026-11-26 15:30 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Order ord = [SELECT Id FROM Order LIMIT 1];
 
@@ -166,7 +166,7 @@ private class KwtSMSTemplateEngineTest {
 
     @IsTest
     static void testGetPlaceholdersForEvent_order() {
-        // 2026-11-26 15:30 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Test.startTest();
         List<String> placeholders = KwtSMSTemplateEngine.getPlaceholdersForEvent('Order_Created');
@@ -181,7 +181,7 @@ private class KwtSMSTemplateEngineTest {
 
     @IsTest
     static void testGetPlaceholdersForEvent_case() {
-        // 2026-11-26 15:30 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Test.startTest();
         List<String> placeholders = KwtSMSTemplateEngine.getPlaceholdersForEvent('Case_Created');
@@ -196,7 +196,7 @@ private class KwtSMSTemplateEngineTest {
 
     @IsTest
     static void testGetPlaceholdersForEvent_unknown() {
-        // 2026-11-26 15:30 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Test.startTest();
         List<String> placeholders = KwtSMSTemplateEngine.getPlaceholdersForEvent('Unknown_Event');

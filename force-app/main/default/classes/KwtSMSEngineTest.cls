@@ -3,7 +3,7 @@ private class KwtSMSEngineTest {
 
     @TestSetup
     static void setup() {
-        // 2026-11-26 15:12 +03: give the test user FLS via the KwtSMS_Admin permission set. Job 132.
+        // give the test user FLS via the KwtSMS_Admin permission set.
         KwtSMSTestUtils.grantAdminAccess();
         KwtSMS_Config__c config = new KwtSMS_Config__c();
         config.Gateway_Enabled__c = true;
@@ -14,12 +14,12 @@ private class KwtSMSEngineTest {
         config.Debug_Logging__c = true;
         config.Default_Language__c = 'en';
         config.Default_Country_Code__c = '965';
-        // 2026-11-05 10:08 +03: test number is now 99912345678 (country code 999 is unassigned), so 999 joins the coverage fixture; replaces a real person's number, int-testnumber
-        // 2026-11-26 14:45 +03: caches moved from KwtSMS_Config__c to KwtSMS_Cache__c, set via settings service. Job 132.
-        // 2026-11-26 16:10 +03: cache write needs the refreshed FLS, so run it inside runAs(self). Job 132.
+        // test number is now 99912345678 (country code 999 is unassigned), so 999 joins the coverage fixture; replaces a real person's number
+        // caches moved from KwtSMS_Config__c to KwtSMS_Cache__c, set via settings service.
+        // cache write needs the refreshed FLS, so run it inside runAs(self).
         System.runAs(new User(Id = UserInfo.getUserId())) { KwtSMSSettingsService.setCoverage(new List<String>{ '965', '966', '971', '999' }); }
-        // 2026-11-26 14:45 +03: caches moved from KwtSMS_Config__c to KwtSMS_Cache__c, set via settings service. Job 132.
-        // 2026-11-26 16:10 +03: cache write needs the refreshed FLS, so run it inside runAs(self). Job 132.
+        // caches moved from KwtSMS_Config__c to KwtSMS_Cache__c, set via settings service.
+        // cache write needs the refreshed FLS, so run it inside runAs(self).
         System.runAs(new User(Id = UserInfo.getUserId())) { KwtSMSSettingsService.setSenderIds(new List<String>{ 'KWT-SMS' }); }
         insert config;
     }
@@ -39,7 +39,7 @@ private class KwtSMSEngineTest {
 
     @IsTest
     static void testSend_gatewayDisabled_skipped() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         updateConfig(new Map<String, Object>{ 'Gateway_Enabled__c' => false });
         Test.setMock(HttpCalloutMock.class, KwtSMSCalloutMock.sendSuccess());
@@ -58,7 +58,7 @@ private class KwtSMSEngineTest {
 
     @IsTest
     static void testSend_gatewayNotConnected_error() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         updateConfig(new Map<String, Object>{ 'Gateway_Connected__c' => false });
         Test.setMock(HttpCalloutMock.class, KwtSMSCalloutMock.sendSuccess());
@@ -77,7 +77,7 @@ private class KwtSMSEngineTest {
 
     @IsTest
     static void testSend_zeroBalance_error() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         updateConfig(new Map<String, Object>{ 'Cached_Balance__c' => 0 });
         Test.setMock(HttpCalloutMock.class, KwtSMSCalloutMock.sendSuccess());
@@ -164,7 +164,7 @@ private class KwtSMSEngineTest {
 
     @IsTest
     static void testSend_invalidPhone_error() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Test.setMock(HttpCalloutMock.class, KwtSMSCalloutMock.sendSuccess());
 
@@ -182,7 +182,7 @@ private class KwtSMSEngineTest {
 
     @IsTest
     static void testSend_uncoveredCountry_skipped() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         // UK number not in coverage list (coverage is 965, 966, 971, 999)
         Test.setMock(HttpCalloutMock.class, KwtSMSCalloutMock.sendSuccess());
@@ -201,7 +201,7 @@ private class KwtSMSEngineTest {
 
     @IsTest
     static void testSend_nullPhones_error() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Test.setMock(HttpCalloutMock.class, KwtSMSCalloutMock.sendSuccess());
 
@@ -223,7 +223,7 @@ private class KwtSMSEngineTest {
 
     @IsTest
     static void testSend_success() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Test.setMock(HttpCalloutMock.class, KwtSMSCalloutMock.sendSuccess());
 
@@ -243,7 +243,7 @@ private class KwtSMSEngineTest {
         }
     }
 
-    // 2026-12-03 08:50 +03 integration job 245: over 200 numbers must start the bulk queueable (it was logged, never sent).
+    // integration: over 200 numbers must start the bulk queueable (it was logged, never sent).
     @IsTest
     static void testSend_over200_enqueuesBulk() {
         System.runAs(new User(Id = UserInfo.getUserId())) {
@@ -264,7 +264,7 @@ private class KwtSMSEngineTest {
 
     @IsTest
     static void testSend_updatesBalance() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Test.setMock(HttpCalloutMock.class, KwtSMSCalloutMock.sendSuccess());
 
@@ -284,7 +284,7 @@ private class KwtSMSEngineTest {
 
     @IsTest
     static void testSend_apiError_logsFailed() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Test.setMock(HttpCalloutMock.class, KwtSMSCalloutMock.authError());
 
@@ -310,7 +310,7 @@ private class KwtSMSEngineTest {
 
     @IsTest
     static void testSend_deduplicatesPhones() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Test.setMock(HttpCalloutMock.class, KwtSMSCalloutMock.sendSuccess());
 
@@ -329,7 +329,7 @@ private class KwtSMSEngineTest {
 
     @IsTest
     static void testSend_cleansMessage() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Test.setMock(HttpCalloutMock.class, KwtSMSCalloutMock.sendSuccess());
 
@@ -347,7 +347,7 @@ private class KwtSMSEngineTest {
 
     @IsTest
     static void testSend_messageTooLong_error() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         // Build a 1100-character English message (exceeds 7 pages: 7*153+7=1078 max)
         String longMsg = '';
@@ -370,7 +370,7 @@ private class KwtSMSEngineTest {
 
     @IsTest
     static void testSend_customSenderId() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Test.setMock(HttpCalloutMock.class, KwtSMSCalloutMock.sendSuccess());
 

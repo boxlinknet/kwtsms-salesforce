@@ -26,7 +26,7 @@ private class KwtSMSSyncJobTest {
 
     @TestSetup
     static void makeData() {
-        // 2026-11-26 15:12 +03: give the test user FLS via the KwtSMS_Admin permission set. Job 132.
+        // give the test user FLS via the KwtSMS_Admin permission set.
         KwtSMSTestUtils.grantAdminAccess();
         KwtSMS_Config__c config = new KwtSMS_Config__c();
         config.Gateway_Connected__c = true;
@@ -36,7 +36,7 @@ private class KwtSMSSyncJobTest {
 
     @IsTest
     static void testExecute_enqueuesQueueable() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Test.setMock(HttpCalloutMock.class, new SyncMultiMock());
 
@@ -51,7 +51,7 @@ private class KwtSMSSyncJobTest {
 
         // After stopTest, async jobs (Queueable) have run.
         // Verify the sync result: Last_Sync__c should be set.
-        // 2026-11-26 14:58 +03: restored declaration dropped by my cache edit. Job 132.
+        // restored declaration dropped by my cache edit.
         KwtSMS_Config__c updated = KwtSMS_Config__c.getOrgDefaults();
         System.assertNotEquals(null, updated.Last_Sync__c,
             'Last_Sync__c should be set after Queueable runs');
@@ -60,7 +60,7 @@ private class KwtSMSSyncJobTest {
 
     @IsTest
     static void testExecute_skipsWhenNotConnected() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         KwtSMS_Config__c config = KwtSMS_Config__c.getOrgDefaults();
         config.Gateway_Connected__c = false;
@@ -72,7 +72,7 @@ private class KwtSMSSyncJobTest {
         Test.stopTest();
 
         // Last_Sync__c should remain null since we skipped.
-        // 2026-11-26 14:58 +03: restored declaration dropped by my cache edit. Job 132.
+        // restored declaration dropped by my cache edit.
         KwtSMS_Config__c updated = KwtSMS_Config__c.getOrgDefaults();
         System.assertEquals(null, updated.Last_Sync__c,
             'Last_Sync__c should not be set when gateway is not connected');
@@ -81,7 +81,7 @@ private class KwtSMSSyncJobTest {
 
     @IsTest
     static void testSyncQueueable_updatesBalance() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Test.setMock(HttpCalloutMock.class, new SyncMultiMock());
 
@@ -89,7 +89,7 @@ private class KwtSMSSyncJobTest {
         System.enqueueJob(new KwtSMSSyncQueueable());
         Test.stopTest();
 
-        // 2026-11-26 14:58 +03: restored declaration dropped by my cache edit. Job 132.
+        // restored declaration dropped by my cache edit.
         KwtSMS_Config__c updated = KwtSMS_Config__c.getOrgDefaults();
         System.assertEquals(150, updated.Cached_Balance__c,
             'Cached balance should be updated to 150');
@@ -98,7 +98,7 @@ private class KwtSMSSyncJobTest {
 
     @IsTest
     static void testSyncQueueable_updatesSenderIds() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Test.setMock(HttpCalloutMock.class, new SyncMultiMock());
 
@@ -106,7 +106,7 @@ private class KwtSMSSyncJobTest {
         System.enqueueJob(new KwtSMSSyncQueueable());
         Test.stopTest();
 
-        // 2026-11-26 14:50 +03: caches now live in KwtSMS_Cache__c, read via settings service; assertions unchanged in meaning. Job 132.
+        // caches now live in KwtSMS_Cache__c, read via settings service; assertions unchanged in meaning.
         List<String> ids = KwtSMSSettingsService.getSenderIds();
         System.assert(ids.contains('KWT-SMS'), 'KWT-SMS should be in sender IDs');
         System.assert(ids.contains('MYAPP'), 'MYAPP should be in sender IDs');
@@ -115,11 +115,11 @@ private class KwtSMSSyncJobTest {
 
     @IsTest
     static void testSyncQueueable_updatesLastSync() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Test.setMock(HttpCalloutMock.class, new SyncMultiMock());
 
-        // 2026-11-26 16:30 +03: Datetime fields store whole seconds, so compare against the start time truncated to the second (test bug, assertion intent unchanged). Job 132.
+        // Datetime fields store whole seconds, so compare against the start time truncated to the second (test bug, assertion intent unchanged).
         Datetime nowTs = Datetime.now();
         Datetime beforeSync = Datetime.newInstance(nowTs.date(), Time.newInstance(nowTs.hour(), nowTs.minute(), nowTs.second(), 0));
 
@@ -127,7 +127,7 @@ private class KwtSMSSyncJobTest {
         System.enqueueJob(new KwtSMSSyncQueueable());
         Test.stopTest();
 
-        // 2026-11-26 14:58 +03: restored declaration dropped by my cache edit. Job 132.
+        // restored declaration dropped by my cache edit.
         KwtSMS_Config__c updated = KwtSMS_Config__c.getOrgDefaults();
         System.assertNotEquals(null, updated.Last_Sync__c,
             'Last_Sync__c should be set after sync');
@@ -138,7 +138,7 @@ private class KwtSMSSyncJobTest {
 
     @IsTest
     static void testSchedule_returnsJobId() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Test.startTest();
         Id jobId = KwtSMSSyncJob.schedule();

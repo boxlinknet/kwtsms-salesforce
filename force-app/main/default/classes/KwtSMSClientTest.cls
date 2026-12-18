@@ -1,11 +1,11 @@
-// 2026-11-26 14:52 +03: System.assertNull/assertNotNull do not exist; replaced with Assert.isNull/isNotNull. Job 132.
+// System.assertNull/assertNotNull do not exist; replaced with Assert.isNull/isNotNull.
 @IsTest
 private class KwtSMSClientTest {
 
     private static final String TEST_USERNAME = 'testuser';
     private static final String TEST_PASSWORD = 'testpass';
     private static final String TEST_SENDER  = 'KWT-SMS';
-    // 2026-11-05 10:08 +03: pass-through placeholder (client does not validate, mock ignores it), replaces a real person's number, int-testnumber
+    // pass-through placeholder (client does not validate, mock ignores it), replaces a real person's number
     private static final String TEST_MOBILE  = '965XXXXXXXX';
 
     @IsTest
@@ -24,7 +24,7 @@ private class KwtSMSClientTest {
         Assert.isNull(resp.errorCode, 'errorCode should be null on success');
     }
 
-    // 2026-12-03 22:08 +03: decimal credits are kept, not truncated (#2172)
+    // decimal credits are kept, not truncated
     @IsTest
     static void testSend_decimalCredits() {
         Test.setMock(HttpCalloutMock.class, new KwtSMSCalloutMock(
@@ -169,7 +169,7 @@ private class KwtSMSClientTest {
             'Request body should include test flag set to 1 when testMode is true');
     }
 
-    // 2026-11-05 15:00 +03: every call names the integration in the User-Agent and the "client" field, #939.
+    // every call names the integration in the User-Agent and the "client" field.
     @IsTest
     static void testRequest_identifiesIntegration() {
         HeaderCaptureMock captureMock = new HeaderCaptureMock();
@@ -193,7 +193,7 @@ private class KwtSMSClientTest {
     private class HeaderCaptureMock implements HttpCalloutMock {
         public String capturedContentType;
         public String capturedAccept;
-        // 2026-11-05 15:00 +03: also capture the User-Agent and the body for the integration token test, #939.
+        // also capture the User-Agent and the body for the integration token test.
         public String capturedUserAgent;
         public String capturedBody;
         public HttpResponse respond(HttpRequest req) {

@@ -1,4 +1,4 @@
-// 2026-11-26 15:12 +03: test data used stale event names (OrderConfirmed/CaseCreated) that are not in the restricted Event_Type__c picklist; now Order_Created/Case_Created. Job 132.
+// test data used stale event names (OrderConfirmed/CaseCreated) that are not in the restricted Event_Type__c picklist; now Order_Created/Case_Created.
 @IsTest
 private class KwtSMSControllerTest {
 
@@ -56,7 +56,7 @@ private class KwtSMSControllerTest {
     // =========================================================
     @TestSetup
     static void makeData() {
-        // 2026-11-26 15:12 +03: give the test user FLS via the KwtSMS_Admin permission set. Job 132.
+        // give the test user FLS via the KwtSMS_Admin permission set.
         KwtSMSTestUtils.grantAdminAccess();
         // Custom Setting
         KwtSMS_Config__c config = new KwtSMS_Config__c();
@@ -68,12 +68,12 @@ private class KwtSMSControllerTest {
         config.Debug_Logging__c = false;
         config.Default_Country_Code__c = '965';
         config.Default_Language__c = 'en';
-        // 2026-11-26 14:45 +03: caches moved from KwtSMS_Config__c to KwtSMS_Cache__c, set via settings service. Job 132.
-        // 2026-11-26 16:10 +03: cache write needs the refreshed FLS, so run it inside runAs(self). Job 132.
+        // caches moved from KwtSMS_Config__c to KwtSMS_Cache__c, set via settings service.
+        // cache write needs the refreshed FLS, so run it inside runAs(self).
         System.runAs(new User(Id = UserInfo.getUserId())) { KwtSMSSettingsService.setSenderIds(new List<String>{ 'KWT-SMS' }); }
-        // 2026-11-05 10:08 +03: test numbers are now 99912345678/99912345679 (country code 999 is unassigned) so 999 is added to the coverage fixture; log rows use the 965XXXXXXXX placeholder; replaces a real person's number, int-testnumber
-        // 2026-11-26 14:45 +03: caches moved from KwtSMS_Config__c to KwtSMS_Cache__c, set via settings service. Job 132.
-        // 2026-11-26 16:10 +03: cache write needs the refreshed FLS, so run it inside runAs(self). Job 132.
+        // test numbers are now 99912345678/99912345679 (country code 999 is unassigned) so 999 is added to the coverage fixture; log rows use the 965XXXXXXXX placeholder; replaces a real person's number
+        // caches moved from KwtSMS_Config__c to KwtSMS_Cache__c, set via settings service.
+        // cache write needs the refreshed FLS, so run it inside runAs(self).
         System.runAs(new User(Id = UserInfo.getUserId())) { KwtSMSSettingsService.setCoverage(new List<String>{ '965', '999' }); }
         upsert config;
 
@@ -129,7 +129,7 @@ private class KwtSMSControllerTest {
     // =========================================================
     @IsTest
     static void testGetDashboardData() {
-        // 2026-11-26 15:30 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Test.startTest();
         Map<String, Object> data = KwtSMSController.getDashboardData();
@@ -159,7 +159,7 @@ private class KwtSMSControllerTest {
     // =========================================================
     @IsTest
     static void testGetGatewayConfig() {
-        // 2026-11-26 15:30 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Test.startTest();
         Map<String, Object> data = KwtSMSController.getGatewayConfig();
@@ -183,7 +183,7 @@ private class KwtSMSControllerTest {
     // =========================================================
     @IsTest
     static void testLogin_success() {
-        // 2026-11-26 15:30 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         MultiMock mock = new MultiMock()
             .add('balance/', new SimpleMock(BALANCE_OK, 200))
@@ -207,7 +207,7 @@ private class KwtSMSControllerTest {
     // =========================================================
     @IsTest
     static void testLogin_failure() {
-        // 2026-11-26 15:30 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         MultiMock mock = new MultiMock()
             .add('balance/', new SimpleMock(AUTH_ERROR, 200));
@@ -227,7 +227,7 @@ private class KwtSMSControllerTest {
     // =========================================================
     @IsTest
     static void testLogout() {
-        // 2026-11-26 15:30 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Test.startTest();
         KwtSMSController.logout();
@@ -244,7 +244,7 @@ private class KwtSMSControllerTest {
     // =========================================================
     @IsTest
     static void testReload() {
-        // 2026-11-26 15:30 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         MultiMock mock = new MultiMock()
             .add('balance/', new SimpleMock(BALANCE_OK, 200))
@@ -267,7 +267,7 @@ private class KwtSMSControllerTest {
     // =========================================================
     @IsTest
     static void testSaveGatewaySettings() {
-        // 2026-11-26 15:30 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Test.startTest();
         KwtSMSController.saveGatewaySettings('MY-SENDER', true, true, '966');
@@ -286,7 +286,7 @@ private class KwtSMSControllerTest {
     // =========================================================
     @IsTest
     static void testSaveGlobalSettings() {
-        // 2026-11-26 15:30 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Test.startTest();
         KwtSMSController.saveGlobalSettings(false, 'ar');
@@ -303,7 +303,7 @@ private class KwtSMSControllerTest {
     // =========================================================
     @IsTest
     static void testGetEventConfigs() {
-        // 2026-11-26 15:30 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Test.startTest();
         List<KwtSMS_Event_Config__c> configs = KwtSMSController.getEventConfigs();
@@ -319,7 +319,7 @@ private class KwtSMSControllerTest {
     // =========================================================
     @IsTest
     static void testSaveEventConfig() {
-        // 2026-11-26 15:30 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         KwtSMS_Event_Config__c ec = [SELECT Id, Enabled__c FROM KwtSMS_Event_Config__c WHERE Event_Name__c = 'Order_Created' LIMIT 1];
         System.assertEquals(true, ec.Enabled__c, 'Should start enabled');
@@ -340,7 +340,7 @@ private class KwtSMSControllerTest {
     // =========================================================
     @IsTest
     static void testGetTemplatesForEvent() {
-        // 2026-11-26 15:30 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Test.startTest();
         List<SMS_Template__c> templates = KwtSMSController.getTemplatesForEvent('Order_Created');
@@ -356,7 +356,7 @@ private class KwtSMSControllerTest {
     // =========================================================
     @IsTest
     static void testSaveTemplate() {
-        // 2026-11-26 15:30 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         SMS_Template__c t = [SELECT Id, Body__c FROM SMS_Template__c WHERE Language__c = 'en' LIMIT 1];
         String newBody = 'Updated body text.';
@@ -375,7 +375,7 @@ private class KwtSMSControllerTest {
     // =========================================================
     @IsTest
     static void testResetTemplate() {
-        // 2026-11-26 15:30 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         SMS_Template__c t = [SELECT Id, Default_Body__c FROM SMS_Template__c WHERE Language__c = 'en' LIMIT 1];
         // First modify the body
@@ -396,7 +396,7 @@ private class KwtSMSControllerTest {
     // =========================================================
     @IsTest
     static void testGetAdminRecipients() {
-        // 2026-11-26 15:30 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Test.startTest();
         List<Admin_Alert_Recipient__c> recipients = KwtSMSController.getAdminRecipients();
@@ -413,7 +413,7 @@ private class KwtSMSControllerTest {
     // =========================================================
     @IsTest
     static void testAddAdminRecipient() {
-        // 2026-11-26 15:30 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Test.startTest();
         // 99912345679 passes verify(): 11 digits, not all the same, not 965 (country code 999 is unassigned)
@@ -431,7 +431,7 @@ private class KwtSMSControllerTest {
     // =========================================================
     @IsTest
     static void testAddAdminRecipient_duplicate() {
-        // 2026-11-26 15:30 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Boolean exceptionThrown = false;
         Test.startTest();
@@ -451,7 +451,7 @@ private class KwtSMSControllerTest {
     // =========================================================
     @IsTest
     static void testDeleteAdminRecipient() {
-        // 2026-11-26 15:30 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Admin_Alert_Recipient__c r = [SELECT Id FROM Admin_Alert_Recipient__c WHERE Phone__c = '99912345678' LIMIT 1];
 
@@ -469,7 +469,7 @@ private class KwtSMSControllerTest {
     // =========================================================
     @IsTest
     static void testToggleAdminRecipient() {
-        // 2026-11-26 15:30 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Admin_Alert_Recipient__c r = [SELECT Id, Active__c FROM Admin_Alert_Recipient__c WHERE Phone__c = '99912345678' LIMIT 1];
         System.assertEquals(true, r.Active__c, 'Should start active');
@@ -488,7 +488,7 @@ private class KwtSMSControllerTest {
     // =========================================================
     @IsTest
     static void testSendTestSMS() {
-        // 2026-11-26 15:30 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         MultiMock mock = new MultiMock()
             .add('send/', new SimpleMock(SEND_OK, 200))
@@ -512,7 +512,7 @@ private class KwtSMSControllerTest {
     // =========================================================
     @IsTest
     static void testGetLogs() {
-        // 2026-11-26 15:30 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         // Insert a log record
         SMS_Log__c log = new SMS_Log__c(
@@ -538,7 +538,7 @@ private class KwtSMSControllerTest {
     // =========================================================
     @IsTest
     static void testClearLogs() {
-        // 2026-11-26 15:30 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         // Insert log records
         List<SMS_Log__c> logsToInsert = new List<SMS_Log__c>();
@@ -566,7 +566,7 @@ private class KwtSMSControllerTest {
     // =========================================================
     @IsTest
     static void testCalculatePages() {
-        // 2026-11-26 15:30 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Test.startTest();
         KwtSMSMessageUtils.PageInfo info = KwtSMSController.calculatePages('Hello world');
@@ -584,7 +584,7 @@ private class KwtSMSControllerTest {
     // =========================================================
     @IsTest
     static void testGetPlaceholdersForEvent() {
-        // 2026-11-26 15:30 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Test.startTest();
         List<String> placeholders = KwtSMSController.getPlaceholdersForEvent('Order_Created');

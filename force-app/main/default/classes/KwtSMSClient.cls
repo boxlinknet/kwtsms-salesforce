@@ -1,8 +1,8 @@
 public with sharing class KwtSMSClient {
     private static final String BASE_URL = 'https://www.kwtsms.com/API/';
     private static final Integer TIMEOUT_MS = 30000;
-    // 2026-11-05 15:00 +03: integration name and version sent to kwtSMS on every call (User-Agent and the
-    // "client" body field), no personal data, so kwtSMS can count accounts per integration, #939.
+    // integration name and version sent to kwtSMS on every call (User-Agent and the
+    // "client" body field), no personal data, so kwtSMS can count accounts per integration.
     // Apex cannot read sfdx-project.json at runtime: keep equal to its versionNumber (major.minor.patch).
     @TestVisible
     private static final String USER_AGENT = 'kwtsms-salesforce/0.6.0';
@@ -12,7 +12,7 @@ public with sharing class KwtSMSClient {
         public String result;
         public String msgId;
         public Integer numbers;
-        // 2026-12-03 22:08 +03: Decimal so decimal credits (1.5) are kept, not truncated (#2172)
+        // Decimal so decimal credits (1.5) are kept, not truncated
         public Decimal pointsCharged;
         public Decimal balanceAfter;
         public String errorCode;
@@ -126,7 +126,7 @@ public with sharing class KwtSMSClient {
         req.setMethod('POST');
         req.setHeader('Content-Type', 'application/json');
         req.setHeader('Accept', 'application/json');
-        // 2026-11-05 15:00 +03: identify the integration in the header and the body, #939.
+        // identify the integration in the header and the body.
         req.setHeader('User-Agent', USER_AGENT);
         body.put('client', USER_AGENT);
         req.setTimeout(TIMEOUT_MS);
@@ -148,7 +148,7 @@ public with sharing class KwtSMSClient {
         if (resp.result == 'OK') {
             resp.msgId = (String) parsed.get('msg-id');
             resp.numbers = parsed.get('numbers') != null ? Integer.valueOf(parsed.get('numbers')) : 0;
-            // 2026-12-03 22:08 +03: parse as Decimal, Integer.valueOf dropped the fraction (#2172)
+            // parse as Decimal, Integer.valueOf dropped the fraction
             resp.pointsCharged = parsed.get('points-charged') != null ? Decimal.valueOf(String.valueOf(parsed.get('points-charged'))) : 0;
             resp.balanceAfter = parsed.get('balance-after') != null ? Decimal.valueOf(String.valueOf(parsed.get('balance-after'))) : 0;
         } else {

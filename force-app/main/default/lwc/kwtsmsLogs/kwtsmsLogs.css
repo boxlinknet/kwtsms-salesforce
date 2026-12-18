@@ -1,4 +1,4 @@
-/* 2026-12-06 10:16 +03: colours use SLDS 2 global styling hooks (--slds-g-color-*, light and dark by the org theme) with the old literal as fallback, #2225 */
+/* colours use SLDS 2 global styling hooks (--slds-g-color-*, light and dark by the org theme) with the old literal as fallback */
 /* Filter bar */
 .kwtsms-logs .slds-card {
     border: 1px solid var(--slds-g-color-border-1, #dddbda);
@@ -44,7 +44,7 @@
 }
 
 /* API response pre block */
-/* 2026-12-06 10:20 +03: dark code block kept literal, reads the same in light and dark, #2225 */
+/* dark code block kept literal, reads the same in light and dark */
 .kwtsms-detail-pre {
     background: #1b1b1b;
     color: #e0e0e0;

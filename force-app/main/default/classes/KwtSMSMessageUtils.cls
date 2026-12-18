@@ -28,7 +28,7 @@ public with sharing class KwtSMSMessageUtils {
 
         // Convert Arabic-Indic digits (U+0660-U+0669) and Extended Arabic-Indic (U+06F0-U+06F9) to Latin digits
         for (Integer i = 0; i < 10; i++) {
-            // 2026-11-26 14:30 +03: Apex has no hex literals; 1632 = U+0660, 1776 = U+06F0. Job 132, Boss 2213.
+            // Apex has no hex literals; 1632 = U+0660, 1776 = U+06F0.
             message = message.replace(String.fromCharArray(new List<Integer>{1632 + i}), String.valueOf(i));
             message = message.replace(String.fromCharArray(new List<Integer>{1776 + i}), String.valueOf(i));
         }

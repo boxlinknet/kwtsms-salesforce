@@ -13,7 +13,7 @@ public with sharing class KwtSMSSyncQueueable implements Queueable, Database.All
 
             List<String> senderIds = KwtSMSClient.getSenderIds(username, password);
             List<String> coverage = KwtSMSClient.getCoverage(username, password);
-            // 2026-11-26 15:55 +03: both callouts first, cache DML after (DML between callouts throws "uncommitted work pending"). Job 132.
+            // both callouts first, cache DML after (DML between callouts throws "uncommitted work pending").
             if (senderIds != null && !senderIds.isEmpty()) {
                 KwtSMSSettingsService.setSenderIds(senderIds);
             }

@@ -13,7 +13,7 @@ public with sharing class KwtSMSPhoneUtils {
         String result = '';
         for (Integer i = 0; i < phone.length(); i++) {
             Integer cp = phone.charAt(i);
-            // 2026-11-26 14:30 +03: Apex has no hex literals (first real deploy failed); decimal code points. Job 132, Boss 2213.
+            // Apex has no hex literals (first real deploy failed); decimal code points.
             if (cp >= 1632 && cp <= 1641) {          // U+0660-U+0669
                 result += String.valueOf(cp - 1632);
             } else if (cp >= 1776 && cp <= 1785) {   // U+06F0-U+06F9

@@ -1,7 +1,5 @@
 /*
  * FILE:      classes/KwtSMSTestUtils.cls
- * CREATED:   2026-11-26 15:10 +03
- * TASK:      Job 132
  * WHAT:      Test helper that assigns the KwtSMS_Admin permission set to the running test user
  * WHY:       Apex code uses WITH SECURITY_ENFORCED; the test user (a System Administrator) has no
  *            field-level access to the custom fields until the permission set is assigned. The

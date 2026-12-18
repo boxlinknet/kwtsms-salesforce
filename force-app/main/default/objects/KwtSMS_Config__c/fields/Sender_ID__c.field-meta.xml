@@ -4,6 +4,6 @@
     <label>Sender ID</label>
     <type>Text</type>
     <length>50</length>
-    <!-- 2026-11-26 14:30 +03: defaultValueFormula is not a metadata element; defaultValue is. Job 132. -->
+    <!-- defaultValueFormula is not a metadata element; defaultValue is. -->
     <defaultValue>&quot;KWT-SMS&quot;</defaultValue>
 </CustomField>

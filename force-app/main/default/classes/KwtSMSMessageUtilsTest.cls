@@ -20,7 +20,7 @@ private class KwtSMSMessageUtilsTest {
     @IsTest
     static void testCleanMessage_stripsHiddenChars() {
         // Build a string with zero-width space (U+200B) and zero-width joiner (U+200D)
-        // 2026-11-26 14:30 +03: decimal code points, Apex has no hex literals. Job 132.
+        // decimal code points, Apex has no hex literals.
         String zwsp = String.fromCharArray(new List<Integer>{ 8203 });
         String zwj  = String.fromCharArray(new List<Integer>{ 8205 });
         String input = 'Hello' + zwsp + zwj + 'World';
@@ -31,7 +31,7 @@ private class KwtSMSMessageUtilsTest {
     @IsTest
     static void testCleanMessage_convertsArabicNumerals() {
         // Arabic-Indic digits U+0660-U+0669: 1, 2, 3
-        // 2026-11-26 14:30 +03: decimal code points (U+0661-U+0663), Apex has no hex literals. Job 132.
+        // decimal code points (U+0661-U+0663), Apex has no hex literals.
         String one   = String.fromCharArray(new List<Integer>{ 1633 });
         String two   = String.fromCharArray(new List<Integer>{ 1634 });
         String three = String.fromCharArray(new List<Integer>{ 1635 });

@@ -51,7 +51,7 @@
         <modifyAllRecords>true</modifyAllRecords>
     </objectPermissions>
 
-    <!-- 2026-11-26 14:35 +03: field permissions regenerated from the real objects/*/fields files (old list named fields that do not exist); KwtSMS_Cache__c added. Job 132. -->
+    <!-- field permissions regenerated from the real objects/*/fields files (old list named fields that do not exist); KwtSMS_Cache__c added. -->
     <fieldPermissions>
         <field>SMS_Log__c.API_Response__c</field>
         <readable>true</readable>
@@ -197,7 +197,7 @@
     <!-- App Visibility -->
     <applicationVisibilities>
         <application>KwtSMS</application>
-        <!-- 2026-11-26 14:30 +03: "default" is not valid in a permission set (profiles only). Job 132. -->
+        <!-- "default" is not valid in a permission set (profiles only). -->
         <visible>true</visible>
     </applicationVisibilities>
 </PermissionSet>

@@ -1,5 +1,5 @@
-/* 2026-12-06 10:16 +03: colours use SLDS 2 global styling hooks (--slds-g-color-*, light and dark by the org theme) with the old literal as fallback, #2225 */
-/* 2026-12-06 10:17 +03: text and border use success-1 / error-1 (on-success-1 is white in the plain SLDS 2 theme), state boxes sit on surface-container-1, #2225 */
+/* colours use SLDS 2 global styling hooks (--slds-g-color-*, light and dark by the org theme) with the old literal as fallback */
+/* text and border use success-1 / error-1 (on-success-1 is white in the plain SLDS 2 theme), state boxes sit on surface-container-1 */
 /* Status cards row */
 .kwtsms-status-row .slds-card {
     text-align: center;

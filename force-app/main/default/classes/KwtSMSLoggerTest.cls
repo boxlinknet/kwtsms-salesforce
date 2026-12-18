@@ -3,7 +3,7 @@ private class KwtSMSLoggerTest {
 
     @TestSetup
     static void setup() {
-        // 2026-11-26 15:12 +03: give the test user FLS via the KwtSMS_Admin permission set. Job 132.
+        // give the test user FLS via the KwtSMS_Admin permission set.
         KwtSMSTestUtils.grantAdminAccess();
         KwtSMS_Config__c config = new KwtSMS_Config__c();
         config.Debug_Logging__c = true;
@@ -14,10 +14,10 @@ private class KwtSMSLoggerTest {
 
     @IsTest
     static void testLogSend_addsToBuffer() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         KwtSMSLogger.clearBuffer();
-        // 2026-11-05 10:08 +03: pass-through placeholder 965XXXXXXXX replaces a real person's number, int-testnumber
+        // pass-through placeholder 965XXXXXXXX replaces a real person's number
         KwtSMSLogger.logSend(
             '965XXXXXXXX', 'Hello World', 'Sent',
             null, null, 'SMS_Send',
@@ -33,7 +33,7 @@ private class KwtSMSLoggerTest {
 
     @IsTest
     static void testLogInfo_addsToBuffer() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         KwtSMSLogger.clearBuffer();
         KwtSMSLogger.logInfo('Login', 'User logged in successfully');
@@ -45,7 +45,7 @@ private class KwtSMSLoggerTest {
 
     @IsTest
     static void testLogError_addsToBuffer() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         KwtSMSLogger.clearBuffer();
         KwtSMSLogger.logError('SMS_Send', 'Connection timeout');
@@ -57,7 +57,7 @@ private class KwtSMSLoggerTest {
 
     @IsTest
     static void testLogDebug_addsWhenEnabled() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         // @TestSetup inserts config with Debug_Logging__c = true
         KwtSMSLogger.clearBuffer();
@@ -70,7 +70,7 @@ private class KwtSMSLoggerTest {
 
     @IsTest
     static void testLogDebug_skipsWhenDisabled() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         KwtSMS_Config__c config = KwtSMS_Config__c.getOrgDefaults();
         config.Debug_Logging__c = false;
@@ -85,7 +85,7 @@ private class KwtSMSLoggerTest {
 
     @IsTest
     static void testFlush_insertsRecords() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         KwtSMSLogger.clearBuffer();
         KwtSMSLogger.logInfo('Test_Event', 'Test flush insert');
@@ -103,7 +103,7 @@ private class KwtSMSLoggerTest {
 
     @IsTest
     static void testFlush_clearsBuffer() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         KwtSMSLogger.clearBuffer();
         KwtSMSLogger.logInfo('Clear_Test', 'Buffer should clear after flush');
@@ -119,7 +119,7 @@ private class KwtSMSLoggerTest {
 
     @IsTest
     static void testFlush_emptyBufferNoOp() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         KwtSMSLogger.clearBuffer();
 
@@ -137,7 +137,7 @@ private class KwtSMSLoggerTest {
 
     @IsTest
     static void testStripCredentials_removesPassword() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         String input = '{"username":"testuser","password":"secret123"}';
         String result = KwtSMSLogger.stripCredentials(input);
@@ -150,7 +150,7 @@ private class KwtSMSLoggerTest {
 
     @IsTest
     static void testStripCredentials_removesUsername() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         String input = '{"username":"testuser","password":"secret123"}';
         String result = KwtSMSLogger.stripCredentials(input);
@@ -163,7 +163,7 @@ private class KwtSMSLoggerTest {
 
     @IsTest
     static void testStripCredentials_nullInput() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         String result = KwtSMSLogger.stripCredentials(null);
         System.assertEquals(null, result,
@@ -173,7 +173,7 @@ private class KwtSMSLoggerTest {
 
     @IsTest
     static void testStripCredentials_noCredentials() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         String input = '{"status":"ok","message_id":"MSG001"}';
         String result = KwtSMSLogger.stripCredentials(input);
@@ -184,7 +184,7 @@ private class KwtSMSLoggerTest {
 
     @IsTest
     static void testGetBufferSize() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         KwtSMSLogger.clearBuffer();
         KwtSMSLogger.logInfo('Size_Test', 'First');

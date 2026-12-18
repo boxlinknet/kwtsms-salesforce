@@ -1,7 +1,7 @@
 @IsTest
 private class KwtSMSPostInstallTest {
 
-    // 2026-11-26 15:40 +03: grant FLS to the test user for the WITH SECURITY_ENFORCED reads. Job 132.
+    // grant FLS to the test user for the WITH SECURITY_ENFORCED reads.
     @TestSetup
     static void setup() {
         KwtSMSTestUtils.grantAdminAccess();
@@ -9,7 +9,7 @@ private class KwtSMSPostInstallTest {
 
     @IsTest
     static void testOnInstall_createsDefaultConfig() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Test.startTest();
         new KwtSMSPostInstall().onInstall(null);
@@ -31,7 +31,7 @@ private class KwtSMSPostInstallTest {
         System.assertEquals(true, cfg.Debug_Logging__c, 'Debug_Logging__c mismatch');
         System.assertEquals('en', cfg.Default_Language__c, 'Default_Language__c mismatch');
         System.assertEquals(0, cfg.Cached_Balance__c, 'Cached_Balance__c mismatch');
-        // 2026-11-26 14:50 +03: caches now live in KwtSMS_Cache__c, read via settings service; assertions unchanged in meaning. Job 132.
+        // caches now live in KwtSMS_Cache__c, read via settings service; assertions unchanged in meaning.
         System.assertEquals(new List<String>{ '965' }, KwtSMSSettingsService.getCoverage(), 'coverage cache mismatch');
         System.assertEquals(new List<String>{ 'KWT-SMS' }, KwtSMSSettingsService.getSenderIds(), 'sender id cache mismatch');
         System.assertEquals(false, cfg.Gateway_Connected__c, 'Gateway_Connected__c mismatch');
@@ -41,7 +41,7 @@ private class KwtSMSPostInstallTest {
 
     @IsTest
     static void testOnInstall_createsTemplates() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Test.startTest();
         new KwtSMSPostInstall().onInstall(null);
@@ -74,7 +74,7 @@ private class KwtSMSPostInstallTest {
 
     @IsTest
     static void testOnInstall_createsEventConfigs() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Test.startTest();
         new KwtSMSPostInstall().onInstall(null);
@@ -102,7 +102,7 @@ private class KwtSMSPostInstallTest {
 
     @IsTest
     static void testOnInstall_schedulesSync() {
-        // 2026-11-26 15:40 +03: runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields. Job 132.
+        // runAs(self) refreshes the permission set assignment made in @TestSetup, so WITH SECURITY_ENFORCED sees the fields.
         System.runAs(new User(Id = UserInfo.getUserId())) {
         Test.startTest();
         new KwtSMSPostInstall().onInstall(null);
